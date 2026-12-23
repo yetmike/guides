@@ -16,6 +16,7 @@ One folder per video. Channel: [YouTube](https://www.youtube.com/channel/UCAjzpp
 | [dockershim](dockershim/) | Kubernetes Dropped Docker? What Really Happened With Dockershim | `check.sh` (runtime per node, pods that mount docker.sock), a test pod, kind demo steps |
 | [containerd-vs-crio](containerd-vs-crio/) | containerd vs CRI-O: Does It Actually Matter? | `demo.sh` (kind containerd + minikube CRI-O side by side: runtime column, crictl, config files, image stores, shim vs conmon, OCI runtime, default capabilities), two test pods |
 | [what-claude-sends](what-claude-sends/) | Claude Code Privacy: I Read Every Request It Sends | mitmproxy capture script with an empty environment and throwaway config, redaction addon, a viewer for the captures, the fake key trick |
+| [dockerfile-best-practices](dockerfile-best-practices/) | Dockerfile Best Practices in 10 Minutes (6 Fixes I Measured) | a bad Dockerfile fixed in 7 steps (each a folder you can build), `measure.py` scoreboard (size, rebuild time, leaked token, `docker stop` time), heredoc and `COPY --exclude` examples |
 
 ## No secrets, ever
 
