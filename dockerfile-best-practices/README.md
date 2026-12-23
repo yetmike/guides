@@ -1,6 +1,6 @@
 # Dockerfile best practices
 
-Companion files for the video **Give Me 11 Minutes and I'll Teach You Every Dockerfile Best Practice**.
+Companion files for the video **Give Me 11 Minutes and I'll Teach You 24 Dockerfile Best Practices**.
 One small FastAPI app, one bad Dockerfile, and the same Dockerfile fixed one step at a time. Every step is a folder you can build,
 and `measure.py` prints the scoreboard from the video on your own machine.
 
