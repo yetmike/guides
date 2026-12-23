@@ -149,7 +149,7 @@ apt and recommended packages (same base image, only `git`):
 ```sh
 docker build -t dbp:apt-rec   -f steps/quick/Dockerfile.recommends    steps/quick
 docker build -t dbp:apt-norec -f steps/quick/Dockerfile.no-recommends steps/quick
-docker images 'dbp:apt*'      # 406MB vs 352MB
+docker images 'dbp:apt*'      # 368MB vs 352MB (both clean the apt lists)
 for t in apt-rec apt-norec; do docker run --rm dbp:$t sh -c 'dpkg -l | grep -c ^ii'; done   # 137 vs 119
 ```
 
