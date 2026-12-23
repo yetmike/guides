@@ -1,6 +1,6 @@
 # Dockerfile best practices
 
-Companion files for the video **Dockerfile Best Practices in 10 Minutes (6 Fixes I Measured)**.
+Companion files for the video **Give Me 11 Minutes and I'll Teach You Every Dockerfile Best Practice**.
 One small FastAPI app, one bad Dockerfile, and the same Dockerfile fixed one step at a time. Every step is a folder you can build,
 and `measure.py` prints the scoreboard from the video on your own machine.
 
@@ -15,7 +15,9 @@ and `measure.py` prints the scoreboard from the video on your own machine.
 | [`steps/05-secret-mount`](steps/05-secret-mount/Dockerfile) | `RUN --mount=type=secret,env=...`: the token never reaches a layer, the history or a build arg |
 | [`steps/06-exec-form-user`](steps/06-exec-form-user/Dockerfile) | JSON-form `CMD` (uvicorn is PID 1, `docker stop` takes 0.3 s, not 10 s) and `USER 10001` |
 | [`steps/final`](steps/final/Dockerfile) | all of it, plus `# syntax=docker/dockerfile:1`, `# check=error=true`, base images pinned by digest, `COPY --link`, bind mounts for the lockfile |
-| [`steps/quick`](steps/quick/) | the quick ones: a heredoc `RUN`, `COPY --exclude` |
+| [`steps/quick`](steps/quick/) | the quick ones: a heredoc `RUN`, `COPY --exclude`, apt with and without recommended packages |
+| [`steps/07-hardened-base`](steps/07-hardened-base/Dockerfile) | the final app on Chainguard's distroless Python image: no shell, no package manager, non-root (65532) |
+| [`steps/08-go-scratch`](steps/08-go-scratch/) | a tiny Go version of the app, cross-compiled with `$BUILDPLATFORM`, on `scratch` |
 | [`measure.py`](measure.py) | builds each step and prints the scoreboard (Python 3.10+, standard library only) |
 
 ## Needs
@@ -114,6 +116,43 @@ If you start your app from a shell script, end the script with `exec your-app`.
 - For apt, the official example first removes `/etc/apt/apt.conf.d/docker-clean` (the Debian and Ubuntu images delete downloaded packages after every install).
   Source: https://docs.docker.com/reference/dockerfile/#example-cache-apt-packages
 
+### 5. Five more for production
+
+Scan the images with [Trivy](https://trivy.dev) (free, runs in a container, the first run downloads its database):
+
+```sh
+alias trivy='docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache aquasec/trivy:0.69.0'
+vulns() { trivy image -q --format json "$1" | jq '[.Results[].Vulnerabilities[]?] | length'; }
+vulns dbp:00-naive          # 3819 on the day I recorded
+vulns dbp:final             # 217
+docker build -t dbp:07-hardened-base steps/07-hardened-base
+vulns dbp:07-hardened-base  # 0
+docker run --rm --entrypoint sh dbp:07-hardened-base   # exec: "sh": executable file not found
+```
+
+The counts change every day: new CVEs get published and base images get patched. The gap between the images is what stays.
+`cgr.dev/chainguard/python` is free without a login only as `latest` / `latest-dev`; the Dockerfile pins both by digest, so bump them like any other base.
+
+One command, two platforms (needs the containerd image store, or a `docker-container` builder, and QEMU for the foreign one):
+
+```sh
+docker buildx build --platform linux/amd64,linux/arm64 -t dbp:multi steps/07-hardened-base
+docker image ls --tree dbp:multi      # linux/amd64 and linux/arm64 under one tag
+docker buildx build --platform linux/amd64,linux/arm64 -t dbp:go steps/08-go-scratch
+docker image ls --tree dbp:go         # about 2.5 MB per platform
+```
+
+In `08-go-scratch` the compiler stage runs on `$BUILDPLATFORM` and cross-compiles for `$TARGETARCH`, so nothing runs under emulation.
+
+apt and recommended packages (same base image, only `git`):
+
+```sh
+docker build -t dbp:apt-rec   -f steps/quick/Dockerfile.recommends    steps/quick
+docker build -t dbp:apt-norec -f steps/quick/Dockerfile.no-recommends steps/quick
+docker images 'dbp:apt*'      # 406MB vs 352MB
+for t in apt-rec apt-norec; do docker run --rm dbp:$t sh -c 'dpkg -l | grep -c ^ii'; done   # 137 vs 119
+```
+
 ## Caveats
 
 - `python:3.15` and the uv image are pinned by digest only in `steps/final`. Digests change when the images are rebuilt; refresh them with
@@ -125,5 +164,5 @@ If you start your app from a shell script, end the script with `exec your-app`.
 ## Clean up
 
 ```sh
-docker rm -f web web2 2>/dev/null; docker image rm $(docker images 'dbp' -q)
+docker rm -f web web2 2>/dev/null; docker image rm $(docker images 'dbp' -q); docker volume rm trivy-cache
 ```

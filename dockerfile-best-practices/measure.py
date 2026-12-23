@@ -34,6 +34,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STEPS = HERE / "steps"
+# the production extras are measured by hand (README "Five more for production"): no shell for `id`, a different app
+EXTRA = {"07-hardened-base", "08-go-scratch"}
 FAKE_TOKEN = "ghp_FAKE_demo_token_not_real"
 TIMEOUT = 900
 
@@ -142,13 +144,19 @@ def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument("steps", nargs="*", help="step folders (default: all)")
+    ap.add_argument(
+        "steps", nargs="*", help="step folders (default: all but 07 and 08)"
+    )
     ap.add_argument("--dry-run", action="store_true", help="list the steps and exit")
     args = ap.parse_args()
     steps = (
         [STEPS / s for s in args.steps]
         if args.steps
-        else sorted(p for p in STEPS.iterdir() if (p / "Dockerfile").exists())
+        else sorted(
+            p
+            for p in STEPS.iterdir()
+            if (p / "Dockerfile").exists() and p.name not in EXTRA
+        )
     )
     for s in steps:
         if not (s / "Dockerfile").exists():
