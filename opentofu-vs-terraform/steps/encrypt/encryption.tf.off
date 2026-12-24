@@ -1,0 +1,22 @@
+variable "passphrase" {
+  type      = string
+  sensitive = true
+}
+
+terraform {
+  encryption {
+    key_provider "pbkdf2" "main" {
+      passphrase = var.passphrase
+    }
+    method "aes_gcm" "main" {
+      keys = key_provider.pbkdf2.main
+    }
+    method "unencrypted" "old" {}
+    state {
+      method = method.aes_gcm.main
+      fallback {
+        method = method.unencrypted.old
+      }
+    }
+  }
+}
