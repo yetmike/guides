@@ -17,6 +17,7 @@ One folder per video. Channel: [YouTube](https://www.youtube.com/channel/UCAjzpp
 | [containerd-vs-crio](containerd-vs-crio/) | containerd vs CRI-O: Does It Actually Matter? | `demo.sh` (kind containerd + minikube CRI-O side by side: runtime column, crictl, config files, image stores, shim vs conmon, OCI runtime, default capabilities), two test pods |
 | [what-claude-sends](what-claude-sends/) | Claude Code Privacy: I Read Every Request It Sends | mitmproxy capture script with an empty environment and throwaway config, redaction addon, a viewer for the captures, the fake key trick |
 | [opentofu-vs-terraform](opentofu-vs-terraform/) | OpenTofu vs Terraform: 12 differences, and how to migrate | the migration (init, plan, apply, rollback), state encryption, provider for_each, -exclude and enabled, each run in both tools |
+| [dockerfile-best-practices](dockerfile-best-practices/) | Dockerfile Best Practices in 10 Minutes (6 Fixes I Measured) | a bad Dockerfile fixed in 7 steps (each a folder you can build), `measure.py` scoreboard (size, rebuild time, leaked token, `docker stop` time), heredoc and `COPY --exclude` examples |
 
 ## No secrets, ever
 

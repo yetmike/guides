@@ -1,0 +1,9 @@
+# syntax=docker/dockerfile:1
+FROM debian:trixie-slim
+# one script, one layer, no && \ chains
+RUN <<END
+set -eu
+apt-get update
+apt-get install -y --no-install-recommends curl ca-certificates
+rm -rf /var/lib/apt/lists/*
+END
