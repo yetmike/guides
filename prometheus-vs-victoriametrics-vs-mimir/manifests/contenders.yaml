@@ -1,0 +1,157 @@
+# Contenders, one at a time on sut-b: 2 CPU / 3 GiB each (Guaranteed QoS), data on a fresh emptyDir per run.
+# Mimir runs monolithic (-target=all) with filesystem storage. Prometheus gets an empty scrape config (receiver only, no self-scrape).
+# A busybox sidecar (10m) mounts the same volume so run.sh can `du` it (the Mimir image has no shell).
+apiVersion: v1
+kind: Service
+metadata: { name: tsdb-prometheus, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  selector: { app: tsdb-prometheus }
+  ports: [{ name: http, port: 9090 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: tsdb-prometheus, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  serviceName: tsdb-prometheus
+  replicas: 0
+  selector: { matchLabels: { app: tsdb-prometheus } }
+  template:
+    metadata: { labels: { app: tsdb-prometheus, bench: tsdb } }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.17.0
+          args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/data", "--web.enable-remote-write-receiver", "--web.enable-admin-api", "--storage.tsdb.retention.time=1d"]
+          ports: [{ name: http, containerPort: 9090 }]
+          volumeMounts: [{ name: data, mountPath: /data }, { name: cfg, mountPath: /etc/prometheus }]
+          resources:
+            requests: { cpu: "2", memory: 3Gi }
+            limits: { cpu: "2", memory: 3Gi }
+        - name: du
+          image: busybox:1.37
+          command: ["sleep", "infinity"]
+          volumeMounts: [{ name: data, mountPath: /data }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 10m, memory: 16Mi }
+      volumes:
+        - { name: data, emptyDir: {} }
+        - { name: cfg, configMap: { name: tsdb-prometheus } }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: tsdb-prometheus, namespace: benchmark, labels: { bench: tsdb } }
+data:
+  prometheus.yml: |
+    global: {}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: tsdb-victoriametrics, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  selector: { app: tsdb-victoriametrics }
+  ports: [{ name: http, port: 8428 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: tsdb-victoriametrics, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  serviceName: tsdb-victoriametrics
+  replicas: 0
+  selector: { matchLabels: { app: tsdb-victoriametrics } }
+  template:
+    metadata: { labels: { app: tsdb-victoriametrics, bench: tsdb } }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      containers:
+        - name: victoriametrics
+          image: victoriametrics/victoria-metrics:v1.159.0
+          args: ["-storageDataPath=/data", "-retentionPeriod=1d", "-httpListenAddr=:8428"]
+          ports: [{ name: http, containerPort: 8428 }]
+          volumeMounts: [{ name: data, mountPath: /data }]
+          resources:
+            requests: { cpu: "2", memory: 3Gi }
+            limits: { cpu: "2", memory: 3Gi }
+        - name: du
+          image: busybox:1.37
+          command: ["sleep", "infinity"]
+          volumeMounts: [{ name: data, mountPath: /data }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 10m, memory: 16Mi }
+      volumes:
+        - { name: data, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: tsdb-mimir, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  selector: { app: tsdb-mimir }
+  ports: [{ name: http, port: 9009 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: tsdb-mimir, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  serviceName: tsdb-mimir
+  replicas: 0
+  selector: { matchLabels: { app: tsdb-mimir } }
+  template:
+    metadata: { labels: { app: tsdb-mimir, bench: tsdb } }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      containers:
+        - name: mimir
+          image: grafana/mimir:3.2.7
+          args: ["-config.file=/etc/mimir/mimir.yaml"]
+          ports: [{ name: http, containerPort: 9009 }]
+          volumeMounts: [{ name: data, mountPath: /data }, { name: cfg, mountPath: /etc/mimir }]
+          resources:
+            requests: { cpu: "2", memory: 3Gi }
+            limits: { cpu: "2", memory: 3Gi }
+        - name: du
+          image: busybox:1.37
+          command: ["sleep", "infinity"]
+          volumeMounts: [{ name: data, mountPath: /data }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 10m, memory: 16Mi }
+      volumes:
+        - { name: data, emptyDir: {} }
+        - { name: cfg, configMap: { name: tsdb-mimir } }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: tsdb-mimir, namespace: benchmark, labels: { bench: tsdb } }
+data:
+  mimir.yaml: |
+    # Mimir monolithic (-target=all), one process, filesystem storage, no replication. Benchmark-only.
+    multitenancy_enabled: false
+    target: all
+    server: { http_listen_port: 9009, grpc_listen_port: 9095, log_level: warn }
+    common:
+      storage:
+        backend: filesystem
+    blocks_storage:
+      backend: filesystem
+      filesystem: { dir: /data/blocks }
+      tsdb: { dir: /data/tsdb }
+      bucket_store: { sync_dir: /data/tsdb-sync }
+    compactor:
+      data_dir: /data/compactor
+      sharding_ring: { kvstore: { store: inmemory } }
+    distributor:
+      ring: { instance_addr: 127.0.0.1, kvstore: { store: inmemory } }
+    ingester:
+      ring: { instance_addr: 127.0.0.1, kvstore: { store: inmemory }, replication_factor: 1 }
+    ruler_storage:
+      backend: filesystem
+      filesystem: { dir: /data/rules }
+    store_gateway:
+      sharding_ring: { replication_factor: 1 }
+    limits:
+      max_global_series_per_user: 0
+      ingestion_rate: 10000000
+      ingestion_burst_size: 20000000
+    usage_stats: { enabled: false }

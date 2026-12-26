@@ -1,0 +1,34 @@
+# Same load generator as redis-vs-dragonfly (source in ../redis-vs-dragonfly/loadgen), on the clients node.
+# run.sh sets DB/ADDRS/rates per leg; a rollout restart starts a fresh ramp.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vr-loadgen
+  namespace: benchmark
+  labels: { bench: valkey-vs-redis8 }
+spec:
+  replicas: 0
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: vr-loadgen }
+  template:
+    metadata:
+      labels: { app: vr-loadgen, bench: valkey-vs-redis8 }
+    spec:
+      nodeSelector: { bench-role: clients }
+      containers:
+        - name: loadgen
+          image: ${LOADGEN_IMAGE} # run.sh setup fills it in: build ../redis-vs-dragonfly/loadgen (README)
+          env:
+            - { name: DB, value: redis }
+            - { name: ADDRS, value: vr-redis-0.vr-redis.benchmark.svc.cluster.local:6379 }
+            - { name: WORKERS, value: "256" }
+            - { name: PIPELINE, value: "16" }
+            - { name: RATE_START, value: "10000" }
+            - { name: RATE_STEP, value: "8000" }
+            - { name: RATE_MAX, value: "2400000" }
+            - { name: STEP_SECONDS, value: "30" }
+          ports: [{ name: metrics, containerPort: 9090 }]
+          resources:
+            requests: { cpu: "1500m", memory: 256Mi }
+            limits: { cpu: "1500m", memory: 256Mi }

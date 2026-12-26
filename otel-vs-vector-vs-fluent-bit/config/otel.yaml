@@ -1,0 +1,18 @@
+receivers:
+  filelog:
+    include: [/logs/app.log]
+    start_at: beginning
+    operators:
+      - type: json_parser
+exporters:
+  nop: {}
+processors:
+  batch: {}
+service:
+  telemetry:
+    metrics:
+      level: normal
+      readers:
+        - pull: { exporter: { prometheus: { host: 0.0.0.0, port: 8888 } } }
+  pipelines:
+    logs: { receivers: [filelog], processors: [batch], exporters: [nop] }
