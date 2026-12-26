@@ -1,0 +1,17 @@
+.{
+    .name = .server,
+    .version = "0.0.0",
+    .fingerprint = 0x5a6dd5f6f098e3fc, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .httpz = .{
+            .url = "git+https://github.com/karlseguin/http.zig#f9ee9988b066a57b8dc4721608792118ae9f9901",
+            .hash = "httpz-0.0.0-PNVzrMzmCQDHFmxiWh8u5GoGs7hdt9rvnE92QCQBZmNj",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

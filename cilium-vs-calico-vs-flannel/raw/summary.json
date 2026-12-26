@@ -1,0 +1,565 @@
+{
+ "cni": {
+  "cilium": {
+   "install.cni_ready_s": {
+    "median": 36.67778277397156,
+    "runs": [
+     36.67778277397156
+    ]
+   },
+   "tput.gbps": {
+    "median": 59.96878262479233,
+    "runs": [
+     59.96878262479233,
+     60.165745998842205,
+     59.648622809430705
+    ]
+   },
+   "tput.cpu_s_per_gb": {
+    "median": 0.22195886913126872,
+    "runs": [
+     0.22195886913126872,
+     0.2207205563223768,
+     0.22434358083410325
+    ]
+   },
+   "rr.qps": {
+    "median": 157111.15425691011,
+    "runs": [
+     157111.15425691011,
+     160048.8558488574,
+     155816.78506857614
+    ]
+   },
+   "rr.cpu_ms_per_1k_req": {
+    "median": 15.372088187557399,
+    "runs": [
+     15.454239652836078,
+     15.309876508498826,
+     15.372088187557399
+    ]
+   },
+   "rr_svc.qps": {
+    "median": 157323.1935103441,
+    "runs": [
+     158201.21042080346,
+     157323.1935103441,
+     155444.17823055107
+    ]
+   },
+   "rr_svc.cpu_ms_per_1k_req": {
+    "median": 15.542720138108923,
+    "runs": [
+     15.529247046345091,
+     15.542720138108923,
+     15.640867319203961
+    ]
+   },
+   "lat.p50_ms": {
+    "median": 0.12564696988786697,
+    "runs": [
+     0.12564696988786697,
+     0.12660038240917781,
+     0.12324884504931954
+    ]
+   },
+   "lat.p99_ms": {
+    "median": 0.4739119496855347,
+    "runs": [
+     0.47651333333333334,
+     0.4739119496855347,
+     0.45941134751773066
+    ]
+   },
+   "tput_pol.gbps": {
+    "median": 59.96680213715512,
+    "runs": [
+     59.96680213715512,
+     59.7493939098404,
+     60.05096724530137
+    ]
+   },
+   "lat_pol.p99_ms": {
+    "median": 0.4497050505050503,
+    "runs": [
+     0.4534242424242429,
+     0.4497050505050503,
+     0.44862450592885417
+    ]
+   },
+   "blocked": {
+    "median": true,
+    "runs": [
+     "000",
+     "000",
+     "000"
+    ]
+   },
+   "net_mem_mib": {
+    "median": 634.60546875,
+    "runs": [
+     634.60546875
+    ],
+    "parts": {
+     "kube-system/cilium-bsjck/apply-sysctl-overwrites": 0.0,
+     "kube-system/cilium-bsjck/clean-cilium-state": 0.0,
+     "kube-system/cilium-envoy-zz4js/cilium-envoy": 13.3,
+     "kube-system/cilium-bsjck/mount-cgroup": 0.0,
+     "kube-system/cilium-bsjck/install-cni-binaries": 0.0,
+     "kube-system/cilium-bsjck/mount-bpf-fs": 0.0,
+     "kube-system/cilium-bsjck/cilium-agent": 172.5,
+     "kube-system/kube-proxy-qbwdl/kube-proxy": 14.3,
+     "kube-system/cilium-bsjck/config": 0.0,
+     "kube-system/cilium-b8wmb/apply-sysctl-overwrites": 0.0,
+     "kube-system/cilium-b8wmb/clean-cilium-state": 0.0,
+     "kube-system/cilium-envoy-6drfr/cilium-envoy": 13.3,
+     "kube-system/cilium-b8wmb/cilium-agent": 153.9,
+     "kube-system/cilium-b8wmb/install-cni-binaries": 0.0,
+     "kube-system/cilium-b8wmb/mount-bpf-fs": 0.0,
+     "kube-system/cilium-b8wmb/config": 0.0,
+     "kube-system/kube-proxy-wm4sk/kube-proxy": 13.2,
+     "kube-system/cilium-operator-5fd58d4d9c-pwhjp/cilium-operator": 27.8,
+     "kube-system/cilium-b8wmb/mount-cgroup": 0.0,
+     "kube-system/cilium-5qnd4/config": 0.0,
+     "kube-system/cilium-5qnd4/clean-cilium-state": 0.0,
+     "kube-system/cilium-envoy-m9mss/cilium-envoy": 13.2,
+     "kube-system/cilium-5qnd4/mount-cgroup": 0.0,
+     "kube-system/cilium-5qnd4/install-cni-binaries": 0.0,
+     "kube-system/cilium-operator-5fd58d4d9c-mtvvc/cilium-operator": 44.3,
+     "kube-system/cilium-5qnd4/cilium-agent": 156.0,
+     "kube-system/cilium-5qnd4/mount-bpf-fs": 0.0,
+     "kube-system/kube-proxy-twmfk/kube-proxy": 12.8,
+     "kube-system/cilium-5qnd4/apply-sysctl-overwrites": 0.0
+    }
+   },
+   "links": [
+    "lo",
+    "eth0",
+    "cilium_net",
+    "cilium_host",
+    "cilium_vxlan",
+    "lxc_health",
+    "lxc9771c44f6ddd"
+   ]
+  },
+  "cilium-kpr": {
+   "install.cni_ready_s": {
+    "median": 42.9114511013031,
+    "runs": [
+     42.9114511013031
+    ]
+   },
+   "tput.gbps": {
+    "median": 59.488523444647264,
+    "runs": [
+     59.50076263242692,
+     59.488523444647264,
+     59.24515955863366
+    ]
+   },
+   "tput.cpu_s_per_gb": {
+    "median": 0.22717879566516538,
+    "runs": [
+     0.22763993297951804,
+     0.22717879566516538,
+     0.22668907356703247
+    ]
+   },
+   "rr.qps": {
+    "median": 155959.4829833295,
+    "runs": [
+     159016.877653912,
+     155959.4829833295,
+     155438.14372447692
+    ]
+   },
+   "rr.cpu_ms_per_1k_req": {
+    "median": 15.68181832754235,
+    "runs": [
+     15.726338706269434,
+     15.68181832754235,
+     15.664467525950613
+    ]
+   },
+   "rr_svc.qps": {
+    "median": 155730.43674390326,
+    "runs": [
+     155730.43674390326,
+     155645.90775234663,
+     156631.0211031074
+    ]
+   },
+   "rr_svc.cpu_ms_per_1k_req": {
+    "median": 15.76799428251467,
+    "runs": [
+     15.76799428251467,
+     15.749194813138184,
+     15.77131748301752
+    ]
+   },
+   "lat.p50_ms": {
+    "median": 0.12204735883424409,
+    "runs": [
+     0.12204735883424409,
+     0.12207224798633148,
+     0.11773163606010018
+    ]
+   },
+   "lat.p99_ms": {
+    "median": 0.44753707865168535,
+    "runs": [
+     0.44753707865168535,
+     0.4674807692307697,
+     0.4443836317135551
+    ]
+   },
+   "tput_pol.gbps": {
+    "median": 59.35279003839657,
+    "runs": [
+     59.07486174982096,
+     59.35279003839657,
+     59.395446383876646
+    ]
+   },
+   "lat_pol.p99_ms": {
+    "median": 0.46419858156028443,
+    "runs": [
+     0.46419858156028443,
+     0.4651835205992508,
+     0.43663694267515885
+    ]
+   },
+   "blocked": {
+    "median": true,
+    "runs": [
+     "000",
+     "000",
+     "000"
+    ]
+   },
+   "net_mem_mib": {
+    "median": 741.41015625,
+    "runs": [
+     741.41015625
+    ],
+    "parts": {
+     "kube-system/cilium-c245j/cilium-agent": 212.8,
+     "kube-system/cilium-c245j/mount-cgroup": 0.0,
+     "kube-system/cilium-c245j/clean-cilium-state": 0.0,
+     "kube-system/cilium-envoy-82xl9/cilium-envoy": 13.4,
+     "kube-system/cilium-c245j/mount-bpf-fs": 0.0,
+     "kube-system/cilium-c245j/install-cni-binaries": 0.0,
+     "kube-system/cilium-c245j/config": 0.0,
+     "kube-system/cilium-c245j/apply-sysctl-overwrites": 0.0,
+     "kube-system/cilium-operator-5c7b979544-v2r75/cilium-operator": 29.5,
+     "kube-system/cilium-zrt95/install-cni-binaries": 0.0,
+     "kube-system/cilium-envoy-bjf8k/cilium-envoy": 13.3,
+     "kube-system/cilium-zrt95/mount-cgroup": 0.0,
+     "kube-system/cilium-zrt95/clean-cilium-state": 0.0,
+     "kube-system/cilium-zrt95/config": 0.0,
+     "kube-system/cilium-zrt95/apply-sysctl-overwrites": 0.0,
+     "kube-system/cilium-zrt95/mount-bpf-fs": 0.0,
+     "kube-system/cilium-zrt95/cilium-agent": 207.6,
+     "kube-system/cilium-hp5cj/apply-sysctl-overwrites": 0.0,
+     "kube-system/cilium-hp5cj/config": 0.0,
+     "kube-system/cilium-hp5cj/cilium-agent": 210.3,
+     "kube-system/cilium-hp5cj/mount-cgroup": 0.0,
+     "kube-system/cilium-operator-5c7b979544-b5vp9/cilium-operator": 41.0,
+     "kube-system/cilium-hp5cj/mount-bpf-fs": 0.0,
+     "kube-system/cilium-hp5cj/clean-cilium-state": 0.0,
+     "kube-system/cilium-envoy-g9gxt/cilium-envoy": 13.4,
+     "kube-system/cilium-hp5cj/install-cni-binaries": 0.0
+    }
+   },
+   "links": [
+    "lo",
+    "eth0",
+    "cilium_net",
+    "cilium_host",
+    "cilium_vxlan",
+    "lxcad023b6a6e71",
+    "lxcfe7c37d54acb",
+    "lxcc4ae5c0d31ca",
+    "lxc_health",
+    "lxcdc7602551f50"
+   ]
+  },
+  "calico": {
+   "install.cni_ready_s": {
+    "median": 67.15347099304199,
+    "runs": [
+     67.15347099304199
+    ]
+   },
+   "tput.gbps": {
+    "median": 61.56723707811904,
+    "runs": [
+     61.3576835683902,
+     61.56723707811904,
+     62.147467667940475
+    ]
+   },
+   "tput.cpu_s_per_gb": {
+    "median": 0.23007255129378287,
+    "runs": [
+     0.23007255129378287,
+     0.23069613509219217,
+     0.22962547002541023
+    ]
+   },
+   "rr.qps": {
+    "median": 156165.14143975562,
+    "runs": [
+     156165.14143975562,
+     155777.53519159424,
+     156436.7167770301
+    ]
+   },
+   "rr.cpu_ms_per_1k_req": {
+    "median": 15.734900841056822,
+    "runs": [
+     15.722442709573972,
+     15.734900841056822,
+     15.757549026564062
+    ]
+   },
+   "rr_svc.qps": {
+    "median": 153048.74334014516,
+    "runs": [
+     153048.74334014516,
+     152867.97260776113,
+     155119.48049395435
+    ]
+   },
+   "rr_svc.cpu_ms_per_1k_req": {
+    "median": 16.040423100520023,
+    "runs": [
+     16.040423100520023,
+     16.06276280637303,
+     15.969067492857215
+    ]
+   },
+   "lat.p50_ms": {
+    "median": 0.13096596858638745,
+    "runs": [
+     0.13408542976939206,
+     0.13096596858638745,
+     0.13050856321087725
+    ]
+   },
+   "lat.p99_ms": {
+    "median": 0.5447467652495387,
+    "runs": [
+     0.5673762993762995,
+     0.5383836734693879,
+     0.5447467652495387
+    ]
+   },
+   "tput_pol.gbps": {
+    "median": 61.3380640094224,
+    "runs": [
+     62.02912051706003,
+     61.26297172850642,
+     61.3380640094224
+    ]
+   },
+   "lat_pol.p99_ms": {
+    "median": 0.5647522603978309,
+    "runs": [
+     0.5647522603978309,
+     0.5720629921259839,
+     0.5553260073260077
+    ]
+   },
+   "blocked": {
+    "median": true,
+    "runs": [
+     "000",
+     "000",
+     "000"
+    ]
+   },
+   "net_mem_mib": {
+    "median": 692.11328125,
+    "runs": [
+     692.11328125
+    ],
+    "parts": {
+     "calico-system/calico-node-r5jqr/flexvol-driver": 0.0,
+     "calico-system/csi-node-driver-8xzqc/csi-node-driver-registrar": 3.9,
+     "calico-system/calico-node-r5jqr/ebpf-bootstrap": 0.0,
+     "calico-system/calico-node-r5jqr/calico-node": 72.3,
+     "calico-system/csi-node-driver-8xzqc/calico-csi": 15.9,
+     "kube-system/kube-proxy-wz2ff/kube-proxy": 14.9,
+     "calico-system/calico-node-r5jqr/install-cni": 0.0,
+     "calico-system/calico-node-r5jqr/cni-plugins": 0.0,
+     "calico-system/csi-node-driver-65xsv/calico-csi": 16.3,
+     "calico-system/calico-node-4q258/flexvol-driver": 0.0,
+     "calico-system/calico-node-4q258/install-cni": 0.0,
+     "calico-system/calico-apiserver-75bcb4bd94-pxn95/calico-apiserver": 77.3,
+     "tigera-operator/tigera-operator-954f77c56-8jgfm/tigera-operator": 85.1,
+     "kube-system/kube-proxy-lwrtn/kube-proxy": 13.4,
+     "calico-system/goldmane-6dd7b4476c-9nggz/goldmane": 18.0,
+     "calico-system/csi-node-driver-65xsv/csi-node-driver-registrar": 3.9,
+     "calico-system/calico-typha-7ffd77cc57-s5jhv/calico-typha": 30.9,
+     "calico-system/calico-kube-controllers-975b95d49-mq4m9/calico-kube-controllers": 48.7,
+     "calico-system/calico-node-4q258/cni-plugins": 0.0,
+     "calico-system/calico-node-4q258/calico-node": 76.1,
+     "calico-system/calico-node-4q258/ebpf-bootstrap": 0.0,
+     "calico-system/calico-apiserver-75bcb4bd94-lm5pf/calico-apiserver": 52.0,
+     "calico-system/whisker-8957b849c-k4w9m/whisker-backend": 16.4,
+     "calico-system/calico-node-vn9l4/cni-plugins": 0.0,
+     "calico-system/whisker-8957b849c-k4w9m/whisker": 7.4,
+     "calico-system/calico-node-vn9l4/install-cni": 0.0,
+     "calico-system/calico-node-vn9l4/ebpf-bootstrap": 0.0,
+     "calico-system/calico-typha-7ffd77cc57-cl28b/calico-typha": 33.0,
+     "calico-system/calico-node-vn9l4/calico-node": 73.0,
+     "calico-system/csi-node-driver-2swps/calico-csi": 16.4,
+     "calico-system/csi-node-driver-2swps/csi-node-driver-registrar": 3.9,
+     "kube-system/kube-proxy-n9t4w/kube-proxy": 13.5,
+     "calico-system/calico-node-vn9l4/flexvol-driver": 0.0
+    }
+   },
+   "links": [
+    "lo",
+    "eth0",
+    "calic25bf80f6fa",
+    "cali9727929fcaa",
+    "calid48866a6194",
+    "cali12810548cda",
+    "calic8a813023e1",
+    "calidd377676be0",
+    "cali7e75f28a131",
+    "cali52735ac455f",
+    "vxlan.calico",
+    "cali7715d358f22"
+   ]
+  },
+  "flannel": {
+   "install.cni_ready_s": {
+    "median": 32.22772192955017,
+    "runs": [
+     32.22772192955017
+    ]
+   },
+   "tput.gbps": {
+    "median": 59.04389670516262,
+    "runs": [
+     59.350707624658696,
+     58.56677047764592,
+     59.04389670516262
+    ]
+   },
+   "tput.cpu_s_per_gb": {
+    "median": 0.2298125633805085,
+    "runs": [
+     0.22860820712429902,
+     0.23235382189710777,
+     0.2298125633805085
+    ]
+   },
+   "rr.qps": {
+    "median": 153605.9518876732,
+    "runs": [
+     150793.45846768317,
+     154554.5368617492,
+     153605.9518876732
+    ]
+   },
+   "rr.cpu_ms_per_1k_req": {
+    "median": 15.690472277613363,
+    "runs": [
+     15.786426650662653,
+     15.690472277613363,
+     15.65642994366797
+    ]
+   },
+   "rr_svc.qps": {
+    "median": 152122.7732378676,
+    "runs": [
+     152150.09226477187,
+     151003.76900747884,
+     152122.7732378676
+    ]
+   },
+   "rr_svc.cpu_ms_per_1k_req": {
+    "median": 15.874957929279116,
+    "runs": [
+     15.839749277368318,
+     15.884020473480698,
+     15.874957929279116
+    ]
+   },
+   "lat.p50_ms": {
+    "median": 0.14219868885526982,
+    "runs": [
+     0.14352658662092627,
+     0.14219868885526982,
+     0.1387800766283525
+    ]
+   },
+   "lat.p99_ms": {
+    "median": 0.5708203592814376,
+    "runs": [
+     0.5708203592814376,
+     0.5753249999999998,
+     0.5638247619047622
+    ]
+   },
+   "tput_pol.gbps": {
+    "median": 58.81619025139465,
+    "runs": [
+     58.79077137166362,
+     58.984693523002626,
+     58.81619025139465
+    ]
+   },
+   "lat_pol.p99_ms": {
+    "median": 0.5564599303135892,
+    "runs": [
+     0.5717515527950319,
+     0.5542804878048778,
+     0.5564599303135892
+    ]
+   },
+   "blocked": {
+    "median": false,
+    "runs": [
+     "200",
+     "200",
+     "200"
+    ]
+   },
+   "net_mem_mib": {
+    "median": 71.27734375,
+    "runs": [
+     71.27734375
+    ],
+    "parts": {
+     "kube-flannel/kube-flannel-ds-4t4mz/install-cni": 0.0,
+     "kube-system/kube-proxy-srb89/kube-proxy": 15.2,
+     "kube-flannel/kube-flannel-ds-4t4mz/kube-flannel": 9.0,
+     "kube-flannel/kube-flannel-ds-4t4mz/install-cni-plugin": 0.0,
+     "kube-system/kube-proxy-5j8pb/kube-proxy": 14.5,
+     "kube-flannel/kube-flannel-ds-mclvw/install-cni-plugin": 0.0,
+     "kube-flannel/kube-flannel-ds-mclvw/install-cni": 0.0,
+     "kube-flannel/kube-flannel-ds-mclvw/kube-flannel": 9.6,
+     "kube-flannel/kube-flannel-ds-7xk8c/kube-flannel": 9.4,
+     "kube-system/kube-proxy-v8m76/kube-proxy": 13.6,
+     "kube-flannel/kube-flannel-ds-7xk8c/install-cni": 0.0,
+     "kube-flannel/kube-flannel-ds-7xk8c/install-cni-plugin": 0.0
+    }
+   },
+   "links": [
+    "lo",
+    "eth0",
+    "flannel.1",
+    "cni0",
+    "veth34b594d2",
+    "veth4f925e4d",
+    "veth54dbddcc",
+    "veth72e513b8"
+   ]
+  }
+ }
+}

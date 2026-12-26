@@ -1,0 +1,106 @@
+{"phase": "setup", "dev": "/dev/loop0", "kernel": "6.8.0-117-generic", "fio": "fio-3.36", "zfs": "2.2.2-0ubuntu9.4", "t": "00:21:23"}
+{"phase": "mkfs", "run": 1, "fs": "ext4", "mount": "/dev/loop0 /mnt/t ext4 rw,relatime 0 0", "t": "00:21:23"}
+{"phase": "fio", "run": 1, "fs": "ext4", "job": "randread4k", "iops": 274603.819809, "mbps": 1124.783594, "p50_us": 111.104, "p99_us": 214.016, "t": "00:21:47"}
+{"phase": "fio", "run": 1, "fs": "ext4", "job": "randwrite4k", "iops": 64812.20939, "mbps": 265.477362, "p50_us": 191.488, "p99_us": 1843.2, "t": "00:22:11"}
+{"phase": "fio", "run": 1, "fs": "ext4", "job": "seqread1m", "iops": 16720.663967, "mbps": 17533.253922, "p50_us": 477.184, "p99_us": 577.536, "t": "00:22:37"}
+{"phase": "fio", "run": 1, "fs": "ext4", "job": "seqwrite1m", "iops": 4582.720864, "mbps": 4805.750522, "p50_us": 1400.832, "p99_us": 1433.6, "t": "00:23:00"}
+{"phase": "fio", "run": 1, "fs": "ext4", "job": "fsync4k", "iops": 3848.907555, "mbps": 15.765125, "p50_us": 38.656, "p99_us": 205.824, "sync_p99_us": 321.536, "t": "00:23:24"}
+{"phase": "meta", "run": 1, "fs": "ext4", "create_per_s": 59639.26707042832, "stat_per_s": 220140.11985599587, "delete_per_s": 155058.70457820932, "t": "00:23:24"}
+{"phase": "mkfs", "run": 1, "fs": "xfs", "mount": "/dev/loop0 /mnt/t xfs rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota 0 0", "t": "00:23:24"}
+{"phase": "fio", "run": 1, "fs": "xfs", "job": "randread4k", "iops": 273658.617069, "mbps": 1120.912043, "p50_us": 111.104, "p99_us": 216.064, "t": "00:23:51"}
+{"phase": "fio", "run": 1, "fs": "xfs", "job": "randwrite4k", "iops": 105312.984351, "mbps": 431.368332, "p50_us": 154.624, "p99_us": 864.256, "t": "00:24:14"}
+{"phase": "fio", "run": 1, "fs": "xfs", "job": "seqread1m", "iops": 15904.904755, "mbps": 16677.868391, "p50_us": 489.472, "p99_us": 602.112, "t": "00:24:39"}
+{"phase": "fio", "run": 1, "fs": "xfs", "job": "seqwrite1m", "iops": 4818.759062, "mbps": 5053.254511, "p50_us": 1400.832, "p99_us": 1449.984, "t": "00:25:02"}
+{"phase": "fio", "run": 1, "fs": "xfs", "job": "fsync4k", "iops": 4893.655317, "mbps": 20.044412, "p50_us": 44.288, "p99_us": 56.576, "sync_p99_us": 261.12, "t": "00:25:26"}
+{"phase": "meta", "run": 1, "fs": "xfs", "create_per_s": 49626.85197476607, "stat_per_s": 148451.9181642598, "delete_per_s": 61362.18140078411, "t": "00:25:27"}
+{"phase": "mkfs", "run": 1, "fs": "btrfs", "mount": "/dev/loop0 /mnt/t btrfs rw,relatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0", "t": "00:25:27"}
+{"phase": "fio", "run": 1, "fs": "btrfs", "job": "randread4k", "iops": 220543.422829, "mbps": 903.352208, "p50_us": 136.192, "p99_us": 276.48, "t": "00:25:51"}
+{"phase": "fio", "run": 1, "fs": "btrfs", "job": "randwrite4k", "iops": 45217.739113, "mbps": 185.218412, "p50_us": 366.592, "p99_us": 3358.72, "t": "00:26:15"}
+{"phase": "fio", "run": 1, "fs": "btrfs", "job": "seqread1m", "iops": 16845.80771, "mbps": 17664.476648, "p50_us": 456.704, "p99_us": 643.072, "t": "00:26:48"}
+{"phase": "fio", "run": 1, "fs": "btrfs", "job": "seqwrite1m", "iops": 1995.150242, "mbps": 2092.48607, "p50_us": 2244.608, "p99_us": 2342.912, "t": "00:27:12"}
+{"phase": "fio", "run": 1, "fs": "btrfs", "job": "fsync4k", "iops": 2516.124194, "mbps": 10.306044, "p50_us": 44.288, "p99_us": 56.576, "sync_p99_us": 493.568, "t": "00:27:35"}
+{"phase": "meta", "run": 1, "fs": "btrfs", "create_per_s": 55321.373885372916, "stat_per_s": 222622.67346520195, "delete_per_s": 105487.20606163402, "t": "00:27:36"}
+{"phase": "mkfs", "run": 1, "fs": "zfs", "props": ["recordsize\t128K", "compression\ton", "atime\ton", "relatime\ton", "sync\tstandard", "primarycache\tmetadata", ""], "t": "00:27:36"}
+{"phase": "fio", "run": 1, "fs": "zfs", "job": "randread4k", "iops": 15338.633068, "mbps": 62.833594, "p50_us": 2023.424, "p99_us": 2244.608, "t": "00:28:01"}
+{"phase": "fio", "run": 1, "fs": "zfs", "job": "randwrite4k", "iops": 11033.828959, "mbps": 45.201103, "p50_us": 2211.84, "p99_us": 34340.864, "t": "00:28:24"}
+{"phase": "fio", "run": 1, "fs": "zfs", "job": "seqread1m", "iops": 10755.162242, "mbps": 11278.024412, "p50_us": 618.496, "p99_us": 1019.904, "t": "00:28:48"}
+{"phase": "fio", "run": 1, "fs": "zfs", "job": "seqwrite1m", "iops": 2028.403135, "mbps": 2127.353584, "p50_us": 1875.968, "p99_us": 58982.4, "t": "00:29:12"}
+{"phase": "fio", "run": 1, "fs": "zfs", "job": "fsync4k", "iops": 3952.252387, "mbps": 16.188425, "p50_us": 67.072, "p99_us": 123.392, "sync_p99_us": 264.192, "t": "00:29:35"}
+{"phase": "meta", "run": 1, "fs": "zfs", "create_per_s": 69247.94954005537, "stat_per_s": 208990.21353600812, "delete_per_s": 100963.31316843683, "t": "00:29:35"}
+{"phase": "mkfs", "run": 1, "fs": "zfs16k", "props": ["recordsize\t16K", "compression\ton", "atime\ton", "relatime\ton", "sync\tstandard", "primarycache\tmetadata", ""], "t": "00:29:36"}
+{"phase": "fio", "run": 1, "fs": "zfs16k", "job": "randread4k", "iops": 19363.081846, "mbps": 79.317736, "p50_us": 1597.44, "p99_us": 1843.2, "t": "00:30:01"}
+{"phase": "fio", "run": 1, "fs": "zfs16k", "job": "randwrite4k", "iops": 17162.355394, "mbps": 70.303515, "p50_us": 1564.672, "p99_us": 1941.504, "t": "00:30:24"}
+{"phase": "fio", "run": 1, "fs": "zfs16k", "job": "seqread1m", "iops": 3547.172641, "mbps": 3719.899509, "p50_us": 2007.04, "p99_us": 3719.168, "t": "00:30:49"}
+{"phase": "fio", "run": 1, "fs": "zfs16k", "job": "seqwrite1m", "iops": 1339.221557, "mbps": 1404.694176, "p50_us": 2023.424, "p99_us": 101187.584, "t": "00:31:12"}
+{"phase": "fio", "run": 1, "fs": "zfs16k", "job": "fsync4k", "iops": 5056.647168, "mbps": 20.712026, "p50_us": 6.496, "p99_us": 66.048, "sync_p99_us": 264.192, "t": "00:31:36"}
+{"phase": "meta", "run": 1, "fs": "zfs16k", "create_per_s": 69296.4323176118, "stat_per_s": 210948.72174915802, "delete_per_s": 96286.79693922802, "t": "00:31:36"}
+{"phase": "mkfs", "run": 2, "fs": "xfs", "mount": "/dev/loop0 /mnt/t xfs rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota 0 0", "t": "00:31:37"}
+{"phase": "fio", "run": 2, "fs": "xfs", "job": "randread4k", "iops": 274267.536623, "mbps": 1123.406178, "p50_us": 111.104, "p99_us": 214.016, "t": "00:32:01"}
+{"phase": "fio", "run": 2, "fs": "xfs", "job": "randwrite4k", "iops": 105269.436528, "mbps": 431.18996, "p50_us": 154.624, "p99_us": 856.064, "t": "00:32:24"}
+{"phase": "fio", "run": 2, "fs": "xfs", "job": "seqread1m", "iops": 16606.019699, "mbps": 17413.040695, "p50_us": 477.184, "p99_us": 528.384, "t": "00:32:49"}
+{"phase": "fio", "run": 2, "fs": "xfs", "job": "seqwrite1m", "iops": 4788.710564, "mbps": 5021.746378, "p50_us": 1400.832, "p99_us": 1433.6, "t": "00:33:12"}
+{"phase": "fio", "run": 2, "fs": "xfs", "job": "fsync4k", "iops": 4847.20764, "mbps": 19.854162, "p50_us": 44.288, "p99_us": 56.576, "sync_p99_us": 264.192, "t": "00:33:36"}
+{"phase": "meta", "run": 2, "fs": "xfs", "create_per_s": 49344.966423068916, "stat_per_s": 150331.45526336797, "delete_per_s": 78562.04464427129, "t": "00:33:36"}
+{"phase": "mkfs", "run": 2, "fs": "btrfs", "mount": "/dev/loop0 /mnt/t btrfs rw,relatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0", "t": "00:33:37"}
+{"phase": "fio", "run": 2, "fs": "btrfs", "job": "randread4k", "iops": 220352.382381, "mbps": 902.569911, "p50_us": 136.192, "p99_us": 276.48, "t": "00:34:01"}
+{"phase": "fio", "run": 2, "fs": "btrfs", "job": "randwrite4k", "iops": 45388.830558, "mbps": 185.919203, "p50_us": 362.496, "p99_us": 3162.112, "t": "00:34:24"}
+{"phase": "fio", "run": 2, "fs": "btrfs", "job": "seqread1m", "iops": 16674.866257, "mbps": 17485.231543, "p50_us": 464.896, "p99_us": 602.112, "t": "00:34:58"}
+{"phase": "fio", "run": 2, "fs": "btrfs", "job": "seqwrite1m", "iops": 1968.251587, "mbps": 2064.280785, "p50_us": 2244.608, "p99_us": 2375.68, "t": "00:35:22"}
+{"phase": "fio", "run": 2, "fs": "btrfs", "job": "fsync4k", "iops": 2486.425679, "mbps": 10.184399, "p50_us": 44.288, "p99_us": 57.6, "sync_p99_us": 489.472, "t": "00:35:46"}
+{"phase": "meta", "run": 2, "fs": "btrfs", "create_per_s": 52567.10028215351, "stat_per_s": 229389.28134397272, "delete_per_s": 104806.35609513868, "t": "00:35:46"}
+{"phase": "mkfs", "run": 2, "fs": "zfs", "props": ["recordsize\t128K", "compression\ton", "atime\ton", "relatime\ton", "sync\tstandard", "primarycache\tmetadata", ""], "t": "00:35:46"}
+{"phase": "fio", "run": 2, "fs": "zfs", "job": "randread4k", "iops": 15050.39748, "mbps": 61.652981, "p50_us": 2039.808, "p99_us": 2375.68, "t": "00:36:11"}
+{"phase": "fio", "run": 2, "fs": "zfs", "job": "randwrite4k", "iops": 10957.052147, "mbps": 44.886638, "p50_us": 2244.608, "p99_us": 32112.64, "t": "00:36:34"}
+{"phase": "fio", "run": 2, "fs": "zfs", "job": "seqread1m", "iops": 10818.0091, "mbps": 11343.924118, "p50_us": 626.688, "p99_us": 1073.152, "t": "00:36:59"}
+{"phase": "fio", "run": 2, "fs": "zfs", "job": "seqwrite1m", "iops": 1988.252937, "mbps": 2085.253636, "p50_us": 1892.352, "p99_us": 60555.264, "t": "00:37:22"}
+{"phase": "fio", "run": 2, "fs": "zfs", "job": "fsync4k", "iops": 3963.00185, "mbps": 16.232455, "p50_us": 67.072, "p99_us": 125.44, "sync_p99_us": 264.192, "t": "00:37:45"}
+{"phase": "meta", "run": 2, "fs": "zfs", "create_per_s": 69857.31037190363, "stat_per_s": 210975.5092827315, "delete_per_s": 101862.61027832882, "t": "00:37:46"}
+{"phase": "mkfs", "run": 2, "fs": "zfs16k", "props": ["recordsize\t16K", "compression\ton", "atime\ton", "relatime\ton", "sync\tstandard", "primarycache\tmetadata", ""], "t": "00:37:46"}
+{"phase": "fio", "run": 2, "fs": "zfs16k", "job": "randread4k", "iops": 18422.428879, "mbps": 75.464617, "p50_us": 1679.36, "p99_us": 1875.968, "t": "00:38:11"}
+{"phase": "fio", "run": 2, "fs": "zfs16k", "job": "randwrite4k", "iops": 17216.589171, "mbps": 70.525702, "p50_us": 1564.672, "p99_us": 1957.888, "t": "00:38:34"}
+{"phase": "fio", "run": 2, "fs": "zfs16k", "job": "seqread1m", "iops": 4158.042098, "mbps": 4360.44256, "p50_us": 1662.976, "p99_us": 2088.96, "t": "00:38:59"}
+{"phase": "fio", "run": 2, "fs": "zfs16k", "job": "seqwrite1m", "iops": 1348.032598, "mbps": 1413.934039, "p50_us": 2039.808, "p99_us": 99090.432, "t": "00:39:23"}
+{"phase": "fio", "run": 2, "fs": "zfs16k", "job": "fsync4k", "iops": 5082.99585, "mbps": 20.819951, "p50_us": 6.304, "p99_us": 66.048, "sync_p99_us": 259.072, "t": "00:39:46"}
+{"phase": "meta", "run": 2, "fs": "zfs16k", "create_per_s": 68930.4957996368, "stat_per_s": 211652.53233702184, "delete_per_s": 92168.08897376985, "t": "00:39:46"}
+{"phase": "mkfs", "run": 2, "fs": "ext4", "mount": "/dev/loop0 /mnt/t ext4 rw,relatime 0 0", "t": "00:39:47"}
+{"phase": "fio", "run": 2, "fs": "ext4", "job": "randread4k", "iops": 275951.00245, "mbps": 1130.301654, "p50_us": 110.08, "p99_us": 211.968, "t": "00:40:11"}
+{"phase": "fio", "run": 2, "fs": "ext4", "job": "randwrite4k", "iops": 55171.137391, "mbps": 225.987082, "p50_us": 201.728, "p99_us": 1892.352, "t": "00:40:35"}
+{"phase": "fio", "run": 2, "fs": "ext4", "job": "seqread1m", "iops": 16276.586171, "mbps": 17067.657029, "p50_us": 477.184, "p99_us": 561.152, "t": "00:40:59"}
+{"phase": "fio", "run": 2, "fs": "ext4", "job": "seqwrite1m", "iops": 4602.769862, "mbps": 4826.773419, "p50_us": 1400.832, "p99_us": 1466.368, "t": "00:41:23"}
+{"phase": "fio", "run": 2, "fs": "ext4", "job": "fsync4k", "iops": 3874.906255, "mbps": 15.871616, "p50_us": 39.168, "p99_us": 201.728, "sync_p99_us": 317.44, "t": "00:41:46"}
+{"phase": "meta", "run": 2, "fs": "ext4", "create_per_s": 68840.15291827239, "stat_per_s": 219388.86630799514, "delete_per_s": 158100.97331284714, "t": "00:41:47"}
+{"phase": "mkfs", "run": 3, "fs": "btrfs", "mount": "/dev/loop0 /mnt/t btrfs rw,relatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0", "t": "00:41:48"}
+{"phase": "fio", "run": 3, "fs": "btrfs", "job": "randread4k", "iops": 219820.708965, "mbps": 900.392177, "p50_us": 136.192, "p99_us": 280.576, "t": "00:42:13"}
+{"phase": "fio", "run": 3, "fs": "btrfs", "job": "randwrite4k", "iops": 45260.077829, "mbps": 185.391818, "p50_us": 366.592, "p99_us": 3227.648, "t": "00:42:37"}
+{"phase": "fio", "run": 3, "fs": "btrfs", "job": "seqread1m", "iops": 16448.477576, "mbps": 17247.845806, "p50_us": 473.088, "p99_us": 585.728, "t": "00:43:03"}
+{"phase": "fio", "run": 3, "fs": "btrfs", "job": "seqwrite1m", "iops": 2087.695615, "mbps": 2189.526926, "p50_us": 2277.376, "p99_us": 2408.448, "t": "00:43:27"}
+{"phase": "fio", "run": 3, "fs": "btrfs", "job": "fsync4k", "iops": 2516.474176, "mbps": 10.307478, "p50_us": 44.288, "p99_us": 57.6, "sync_p99_us": 489.472, "t": "00:43:51"}
+{"phase": "meta", "run": 3, "fs": "btrfs", "create_per_s": 51561.384293832896, "stat_per_s": 223620.55140711652, "delete_per_s": 103071.81531039215, "t": "00:43:52"}
+{"phase": "mkfs", "run": 3, "fs": "zfs", "props": ["recordsize\t128K", "compression\ton", "atime\ton", "relatime\ton", "sync\tstandard", "primarycache\tmetadata", ""], "t": "00:43:52"}
+{"phase": "fio", "run": 3, "fs": "zfs", "job": "randread4k", "iops": 14866.256687, "mbps": 60.89874, "p50_us": 2072.576, "p99_us": 2408.448, "t": "00:44:17"}
+{"phase": "fio", "run": 3, "fs": "zfs", "job": "randwrite4k", "iops": 11049.19754, "mbps": 45.264066, "p50_us": 2211.84, "p99_us": 32899.072, "t": "00:44:40"}
+{"phase": "fio", "run": 3, "fs": "zfs", "job": "seqread1m", "iops": 10630.168492, "mbps": 11146.958965, "p50_us": 626.688, "p99_us": 1253.376, "t": "00:45:04"}
+{"phase": "fio", "run": 3, "fs": "zfs", "job": "seqwrite1m", "iops": 2009.245377, "mbps": 2107.265701, "p50_us": 1892.352, "p99_us": 61079.552, "t": "00:45:27"}
+{"phase": "fio", "run": 3, "fs": "zfs", "job": "fsync4k", "iops": 3821.908905, "mbps": 15.654538, "p50_us": 66.048, "p99_us": 125.44, "sync_p99_us": 292.864, "t": "00:45:51"}
+{"phase": "meta", "run": 3, "fs": "zfs", "create_per_s": 68843.39143972797, "stat_per_s": 211041.98906618875, "delete_per_s": 94524.19852130598, "t": "00:45:51"}
+{"phase": "mkfs", "run": 3, "fs": "zfs16k", "props": ["recordsize\t16K", "compression\ton", "atime\ton", "relatime\ton", "sync\tstandard", "primarycache\tmetadata", ""], "t": "00:45:51"}
+{"phase": "fio", "run": 3, "fs": "zfs16k", "job": "randread4k", "iops": 19590.270486, "mbps": 80.248301, "p50_us": 1581.056, "p99_us": 1794.048, "t": "00:46:17"}
+{"phase": "fio", "run": 3, "fs": "zfs16k", "job": "randwrite4k", "iops": 17469.526524, "mbps": 71.561733, "p50_us": 1515.52, "p99_us": 1925.12, "t": "00:46:40"}
+{"phase": "fio", "run": 3, "fs": "zfs16k", "job": "seqread1m", "iops": 3722.513874, "mbps": 3903.758117, "p50_us": 1859.584, "p99_us": 2867.2, "t": "00:47:05"}
+{"phase": "fio", "run": 3, "fs": "zfs16k", "job": "seqwrite1m", "iops": 1347.382631, "mbps": 1413.252498, "p50_us": 2039.808, "p99_us": 100139.008, "t": "00:47:28"}
+{"phase": "fio", "run": 3, "fs": "zfs16k", "job": "fsync4k", "iops": 5053.547323, "mbps": 20.699329, "p50_us": 6.432, "p99_us": 66.048, "sync_p99_us": 268.288, "t": "00:47:51"}
+{"phase": "meta", "run": 3, "fs": "zfs16k", "create_per_s": 56642.63422781958, "stat_per_s": 207064.25594541704, "delete_per_s": 104799.01793105116, "t": "00:47:52"}
+{"phase": "mkfs", "run": 3, "fs": "ext4", "mount": "/dev/loop0 /mnt/t ext4 rw,relatime 0 0", "t": "00:47:52"}
+{"phase": "fio", "run": 3, "fs": "ext4", "job": "randread4k", "iops": 275123.093845, "mbps": 1126.910745, "p50_us": 111.104, "p99_us": 211.968, "t": "00:48:17"}
+{"phase": "fio", "run": 3, "fs": "ext4", "job": "randwrite4k", "iops": 62187.79061, "mbps": 254.727743, "p50_us": 189.44, "p99_us": 1908.736, "t": "00:48:40"}
+{"phase": "fio", "run": 3, "fs": "ext4", "job": "seqread1m", "iops": 16174.891255, "mbps": 16960.969756, "p50_us": 477.184, "p99_us": 561.152, "t": "00:49:06"}
+{"phase": "fio", "run": 3, "fs": "ext4", "job": "seqwrite1m", "iops": 4647.917604, "mbps": 4874.114259, "p50_us": 1400.832, "p99_us": 1433.6, "t": "00:49:29"}
+{"phase": "fio", "run": 3, "fs": "ext4", "job": "fsync4k", "iops": 3856.157192, "mbps": 15.794819, "p50_us": 39.168, "p99_us": 199.68, "sync_p99_us": 317.44, "t": "00:49:53"}
+{"phase": "meta", "run": 3, "fs": "ext4", "create_per_s": 59506.35379817596, "stat_per_s": 218420.0007812452, "delete_per_s": 157112.93668324308, "t": "00:49:54"}
+{"phase": "mkfs", "run": 3, "fs": "xfs", "mount": "/dev/loop0 /mnt/t xfs rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota 0 0", "t": "00:49:54"}
+{"phase": "fio", "run": 3, "fs": "xfs", "job": "randread4k", "iops": 273686.965652, "mbps": 1121.028159, "p50_us": 111.104, "p99_us": 214.016, "t": "00:50:20"}
+{"phase": "fio", "run": 3, "fs": "xfs", "job": "randwrite4k", "iops": 106880.20599, "mbps": 437.787672, "p50_us": 154.624, "p99_us": 823.296, "t": "00:50:43"}
+{"phase": "fio", "run": 3, "fs": "xfs", "job": "seqread1m", "iops": 16287.885606, "mbps": 17079.45292, "p50_us": 481.28, "p99_us": 569.344, "t": "00:51:08"}
+{"phase": "fio", "run": 3, "fs": "xfs", "job": "seqwrite1m", "iops": 4883.60582, "mbps": 5121.251265, "p50_us": 1400.832, "p99_us": 1449.984, "t": "00:51:31"}
+{"phase": "fio", "run": 3, "fs": "xfs", "job": "fsync4k", "iops": 4907.154642, "mbps": 20.099705, "p50_us": 44.288, "p99_us": 56.576, "sync_p99_us": 264.192, "t": "00:51:54"}
+{"phase": "meta", "run": 3, "fs": "xfs", "create_per_s": 27713.181737642757, "stat_per_s": 160045.90240865108, "delete_per_s": 100303.84893907202, "t": "00:51:56"}
