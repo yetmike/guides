@@ -18,6 +18,7 @@ One folder per video. Channel: [YouTube](https://www.youtube.com/channel/UCAjzpp
 | [what-claude-sends](what-claude-sends/) | Claude Code Privacy: I Read Every Request It Sends | mitmproxy capture script with an empty environment and throwaway config, redaction addon, a viewer for the captures, the fake key trick |
 | [opentofu-vs-terraform](opentofu-vs-terraform/) | OpenTofu vs Terraform: 12 differences, and how to migrate | the migration (init, plan, apply, rollback), state encryption, provider for_each, -exclude and enabled, each run in both tools |
 | [dockerfile-best-practices](dockerfile-best-practices/) | Dockerfile Best Practices in 10 Minutes (6 Fixes I Measured) | a bad Dockerfile fixed in 7 steps (each a folder you can build), `measure.py` scoreboard (size, rebuild time, leaked token, `docker stop` time), heredoc and `COPY --exclude` examples |
+| [language-2027](language-2027/) | Which Programming Language to Learn in 2027? (I Ranked 13) | the tier score with 100,000 random weightings, scripts that pull the language numbers from the Stack Overflow and JetBrains 2026 raw data |
 
 ## No secrets, ever
 
