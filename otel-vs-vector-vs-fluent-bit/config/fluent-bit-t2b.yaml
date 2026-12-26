@@ -1,0 +1,29 @@
+service:
+  flush: 1
+  log_level: warn
+parsers:
+  - name: json
+    format: json
+pipeline:
+  inputs:
+    - name: tail
+      path: /logs/app.log
+      read_from_head: true
+      parser: json
+      tag: app
+      mem_buf_limit: 50MB
+      db: /tmp/fb.db
+    - name: fluentbit_metrics
+      tag: internal_metrics
+      scrape_interval: 5
+  outputs:
+    - name: http
+      match: app
+      host: logs-sink.benchmark.svc.cluster.local
+      port: 8080
+      uri: /
+      format: json_lines
+    - name: prometheus_exporter
+      match: internal_metrics
+      host: 0.0.0.0
+      port: 2021

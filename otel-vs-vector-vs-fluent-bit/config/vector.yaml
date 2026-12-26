@@ -1,0 +1,9 @@
+data_dir: /var/lib/vector
+sources:
+  in: { type: file, include: [/logs/app.log], read_from: beginning }
+  internal: { type: internal_metrics, scrape_interval_secs: 5 }
+transforms:
+  parse: { type: remap, inputs: [in], source: '. = merge!(., parse_json!(string!(.message)))' }
+sinks:
+  out: { type: blackhole, inputs: [parse], print_interval_secs: 0 }
+  metrics: { type: prometheus_exporter, inputs: [internal], address: 0.0.0.0:9598 }

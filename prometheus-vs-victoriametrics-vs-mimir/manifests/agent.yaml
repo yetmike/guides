@@ -1,0 +1,38 @@
+# One Prometheus in agent mode scrapes every avalanche pod and remote-writes to the contender under test.
+# Same writer for all three contenders. run.sh points remote_write at the contender (ConfigMap) and restarts it.
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: tsdb-agent, namespace: benchmark, labels: { bench: tsdb } }
+data:
+  agent.yml: |
+    global: { scrape_interval: 15s, scrape_timeout: 10s }
+    scrape_configs:
+      - job_name: avalanche
+        dns_sd_configs: [{ names: [tsdb-avalanche.benchmark.svc.cluster.local], type: A, port: 9001 }]
+    remote_write:
+      - url: http://tsdb-prometheus.benchmark.svc.cluster.local:9090/api/v1/write
+        queue_config: { capacity: 20000, max_samples_per_send: 5000, max_shards: 30 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: tsdb-agent, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  replicas: 0
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: tsdb-agent } }
+  template:
+    metadata: { labels: { app: tsdb-agent, bench: tsdb } }
+    spec:
+      nodeSelector: { bench-role: clients }
+      containers:
+        - name: agent
+          image: prom/prometheus:v3.17.0
+          args: ["--agent", "--config.file=/etc/agent/agent.yml", "--storage.agent.path=/wal"]
+          ports: [{ name: http, containerPort: 9090 }]
+          volumeMounts: [{ name: cfg, mountPath: /etc/agent }, { name: wal, mountPath: /wal }]
+          resources:
+            requests: { cpu: "1500m", memory: 2Gi }
+            limits: { cpu: "1500m", memory: 2Gi }
+      volumes:
+        - { name: cfg, configMap: { name: tsdb-agent } }
+        - { name: wal, emptyDir: {} }

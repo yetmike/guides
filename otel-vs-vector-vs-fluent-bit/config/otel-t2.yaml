@@ -1,0 +1,19 @@
+receivers:
+  filelog:
+    include: [/logs/app.log]
+    start_at: beginning
+    operators:
+      - type: json_parser
+exporters:
+  otlphttp:
+    endpoint: http://logs-sink.benchmark.svc.cluster.local:8080
+processors:
+  batch: {}
+service:
+  telemetry:
+    metrics:
+      level: normal
+      readers:
+        - pull: { exporter: { prometheus: { host: 0.0.0.0, port: 8888 } } }
+  pipelines:
+    logs: { receivers: [filelog], processors: [batch], exporters: [otlphttp] }

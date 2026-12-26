@@ -1,0 +1,31 @@
+# Series generator: 10 avalanche pods on sut-a, 50 gauges x 1000 series each = 500k active series in total
+# (run.sh scales SERIES via --series-count). No churn (series/metric interval 0), values change every 15 s.
+# Everything for this benchmark carries bench=tsdb so `run.sh clean` deletes exactly these objects.
+apiVersion: v1
+kind: Service
+metadata: { name: tsdb-avalanche, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  clusterIP: None
+  selector: { app: tsdb-avalanche }
+  ports: [{ name: http, port: 9001 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: tsdb-avalanche, namespace: benchmark, labels: { bench: tsdb } }
+spec:
+  serviceName: tsdb-avalanche
+  replicas: 0
+  podManagementPolicy: Parallel
+  selector: { matchLabels: { app: tsdb-avalanche } }
+  template:
+    metadata: { labels: { app: tsdb-avalanche, bench: tsdb } }
+    spec:
+      nodeSelector: { bench-role: sut-a }
+      containers:
+        - name: avalanche
+          image: prometheuscommunity/avalanche:v0.7.0
+          args: ["--gauge-metric-count=50", "--series-count=1000", "--label-count=5", "--series-interval=0", "--metric-interval=0", "--value-interval=15"]
+          ports: [{ name: http, containerPort: 9001 }]
+          resources:
+            requests: { cpu: 150m, memory: 160Mi }
+            limits: { cpu: 300m, memory: 320Mi }

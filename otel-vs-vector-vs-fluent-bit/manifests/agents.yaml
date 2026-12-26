@@ -1,0 +1,139 @@
+# Log agents, one at a time on sut-b: 1 CPU / 1 GiB each (Guaranteed QoS). Container names = contender names.
+# Pod = gen (writes the log file into an emptyDir: N lines for t1, or LINES_PER_S forever for t2) + the agent (tails it).
+# run.sh patches the agent args (t1 null output / t2 HTTP output to the hanging sink) and the gen env.
+# Everything carries bench=logs so `run.sh clean` deletes exactly these objects.
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: logs-otelcol, namespace: benchmark, labels: { bench: logs } }
+spec:
+  serviceName: logs-otelcol
+  replicas: 0
+  selector: { matchLabels: { app: logs-otelcol } }
+  template:
+    metadata: { labels: { app: logs-otelcol, bench: logs } }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      initContainers:
+        - name: prefill
+          image: busybox:1.37
+          command: ["sh", "-c", "if [ \"$MODE\" = t1 ]; then /cfg/gen.sh /logs/app.log $LINES; else : > /logs/app.log; fi; sync"]
+          env: [{ name: MODE, value: t1 }, { name: LINES, value: "10000000" }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: "1", memory: 64Mi }, limits: { cpu: "1", memory: 64Mi } }
+      containers:
+        - name: otelcol
+          image: otel/opentelemetry-collector-contrib:0.167.0
+          args: ["--config=/etc/agent/otel.yaml"]
+          ports: [{ name: metrics, containerPort: 8888 }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /etc/agent }, { name: state, mountPath: /var/lib/vector }, { name: state, mountPath: /tmp }]
+          resources: { requests: { cpu: "1", memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+        - name: gen
+          image: busybox:1.37
+          command: ["sh", "-c", "if [ \"$MODE\" = t2 ]; then /cfg/gen.sh /tmp/batch $LINES_PER_S; while true; do cat /tmp/batch >> /logs/app.log; sleep 1; done; else sleep infinity; fi"]
+          env: [{ name: MODE, value: t1 }, { name: LINES_PER_S, value: "10000" }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: 200m, memory: 64Mi }, limits: { cpu: 200m, memory: 64Mi } }
+      volumes:
+        - { name: logs, emptyDir: {} }
+        - { name: state, emptyDir: {} }
+        - { name: cfg, configMap: { name: logs-config, defaultMode: 0755 } }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: logs-vector, namespace: benchmark, labels: { bench: logs } }
+spec:
+  serviceName: logs-vector
+  replicas: 0
+  selector: { matchLabels: { app: logs-vector } }
+  template:
+    metadata: { labels: { app: logs-vector, bench: logs } }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      initContainers:
+        - name: prefill
+          image: busybox:1.37
+          command: ["sh", "-c", "if [ \"$MODE\" = t1 ]; then /cfg/gen.sh /logs/app.log $LINES; else : > /logs/app.log; fi; sync"]
+          env: [{ name: MODE, value: t1 }, { name: LINES, value: "10000000" }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: "1", memory: 64Mi }, limits: { cpu: "1", memory: 64Mi } }
+      containers:
+        - name: vector
+          image: timberio/vector:0.64.0-debian
+          args: ["--config", "/etc/agent/vector.yaml"]
+          ports: [{ name: metrics, containerPort: 9598 }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /etc/agent }, { name: state, mountPath: /var/lib/vector }, { name: state, mountPath: /tmp }]
+          resources: { requests: { cpu: "1", memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+        - name: gen
+          image: busybox:1.37
+          command: ["sh", "-c", "if [ \"$MODE\" = t2 ]; then /cfg/gen.sh /tmp/batch $LINES_PER_S; while true; do cat /tmp/batch >> /logs/app.log; sleep 1; done; else sleep infinity; fi"]
+          env: [{ name: MODE, value: t1 }, { name: LINES_PER_S, value: "10000" }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: 200m, memory: 64Mi }, limits: { cpu: 200m, memory: 64Mi } }
+      volumes:
+        - { name: logs, emptyDir: {} }
+        - { name: state, emptyDir: {} }
+        - { name: cfg, configMap: { name: logs-config, defaultMode: 0755 } }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: logs-fluentbit, namespace: benchmark, labels: { bench: logs } }
+spec:
+  serviceName: logs-fluentbit
+  replicas: 0
+  selector: { matchLabels: { app: logs-fluentbit } }
+  template:
+    metadata: { labels: { app: logs-fluentbit, bench: logs } }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      initContainers:
+        - name: prefill
+          image: busybox:1.37
+          command: ["sh", "-c", "if [ \"$MODE\" = t1 ]; then /cfg/gen.sh /logs/app.log $LINES; else : > /logs/app.log; fi; sync"]
+          env: [{ name: MODE, value: t1 }, { name: LINES, value: "10000000" }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: "1", memory: 64Mi }, limits: { cpu: "1", memory: 64Mi } }
+      containers:
+        - name: fluentbit
+          image: fluent/fluent-bit:5.2.2
+          args: ["-c", "/etc/agent/fluent-bit.yaml"]
+          ports: [{ name: metrics, containerPort: 2021 }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /etc/agent }, { name: state, mountPath: /var/lib/vector }, { name: state, mountPath: /tmp }]
+          resources: { requests: { cpu: "1", memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+        - name: gen
+          image: busybox:1.37
+          command: ["sh", "-c", "if [ \"$MODE\" = t2 ]; then /cfg/gen.sh /tmp/batch $LINES_PER_S; while true; do cat /tmp/batch >> /logs/app.log; sleep 1; done; else sleep infinity; fi"]
+          env: [{ name: MODE, value: t1 }, { name: LINES_PER_S, value: "10000" }]
+          volumeMounts: [{ name: logs, mountPath: /logs }, { name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: 200m, memory: 64Mi }, limits: { cpu: 200m, memory: 64Mi } }
+      volumes:
+        - { name: logs, emptyDir: {} }
+        - { name: state, emptyDir: {} }
+        - { name: cfg, configMap: { name: logs-config, defaultMode: 0755 } }
+---
+# The hanging backend for t2: accepts every POST, reads it, never answers (config/sink.py), on the clients node.
+apiVersion: v1
+kind: Service
+metadata: { name: logs-sink, namespace: benchmark, labels: { bench: logs } }
+spec:
+  selector: { app: logs-sink }
+  ports: [{ name: http, port: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: logs-sink, namespace: benchmark, labels: { bench: logs } }
+spec:
+  replicas: 0
+  selector: { matchLabels: { app: logs-sink } }
+  template:
+    metadata: { labels: { app: logs-sink, bench: logs } }
+    spec:
+      nodeSelector: { bench-role: clients }
+      containers:
+        - name: sink
+          image: python:3.13-alpine
+          command: ["python", "/cfg/sink.py"]
+          volumeMounts: [{ name: cfg, mountPath: /cfg }]
+          resources: { requests: { cpu: 500m, memory: 256Mi }, limits: { cpu: 500m, memory: 256Mi } }
+      volumes:
+        - { name: cfg, configMap: { name: logs-config } }
