@@ -1,0 +1,76 @@
+# Valkey vs Redis 8. Both contenders run on the same node (sut-b, most free CPU), one after
+# the other, never at the same time. run.sh patches args/resources per test.
+# Lives in the shared `benchmark` namespace because that is the only namespace
+# the lab's 5 s scrape jobs (loadgen + cAdvisor) watch. Everything here carries
+# bench=valkey-vs-redis8 so `run.sh clean` deletes exactly these objects.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vr-redis
+  namespace: benchmark
+  labels: { bench: valkey-vs-redis8 }
+spec:
+  clusterIP: None
+  selector: { app: vr-redis }
+  ports: [{ name: redis, port: 6379 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: vr-redis
+  namespace: benchmark
+  labels: { bench: valkey-vs-redis8 }
+spec:
+  serviceName: vr-redis
+  replicas: 0
+  selector:
+    matchLabels: { app: vr-redis }
+  template:
+    metadata:
+      labels: { app: vr-redis, bench: valkey-vs-redis8 }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      containers:
+        - name: redis
+          image: redis:8.12.2
+          args: ["--save", "", "--appendonly", "no", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+          ports: [{ name: redis, containerPort: 6379 }]
+          resources:
+            requests: { cpu: "1", memory: 768Mi }
+            limits: { cpu: "1", memory: 768Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vr-valkey
+  namespace: benchmark
+  labels: { bench: valkey-vs-redis8 }
+spec:
+  clusterIP: None
+  selector: { app: vr-valkey }
+  ports: [{ name: redis, port: 6379 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: vr-valkey
+  namespace: benchmark
+  labels: { bench: valkey-vs-redis8 }
+spec:
+  serviceName: vr-valkey
+  replicas: 0
+  selector:
+    matchLabels: { app: vr-valkey }
+  template:
+    metadata:
+      labels: { app: vr-valkey, bench: valkey-vs-redis8 }
+    spec:
+      nodeSelector: { bench-role: sut-b }
+      containers:
+        - name: valkey
+          image: valkey/valkey:9.2.2
+          args: ["--save", "", "--appendonly", "no", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+          ports: [{ name: redis, containerPort: 6379 }]
+          resources:
+            requests: { cpu: "1", memory: 768Mi }
+            limits: { cpu: "1", memory: 768Mi }
